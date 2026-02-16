@@ -8,9 +8,9 @@ You can host the Laravel API and office admin on **Render** free tier and keep u
 
 1. Go to **[render.com](https://render.com)** and sign up (e.g. with GitHub).
 2. Click **New +** → **Web Service**.
-3. Connect your **GitHub** (or GitLab/Bitbucket) and select the repo that contains **deli**.
+3. Connect your **GitHub** repo (e.g. `HaShiRaMaReiZo/deli_backend`).
 4. Set:
-   - **Root Directory**: `deli_backend`
+   - **Root Directory**: leave empty (repo root is the backend)
    - **Name**: `deli-backend` (or any name)
    - **Region**: Choose one (e.g. Oregon).
    - **Branch**: `main` (or your default).
@@ -31,15 +31,16 @@ In the Render service → **Environment** tab, add these. Use **Secret** for sen
 | `DB_HOST` | Your Supabase pooler host (e.g. `aws-1-ap-south-1.pooler.supabase.com`) | No |
 | `DB_PORT` | `6543` | No |
 | `DB_DATABASE` | `postgres` | No |
-| `DB_USERNAME` | `postgres.yysbfhlzpgymwzmonydn` (your Supabase pooler user) | No |
+| `DB_USERNAME` | `postgres.<project-ref>` (from Supabase pooler) | No |
 | `DB_PASSWORD` | Your Supabase database password | **Yes** |
 | `DB_SSLMODE` | `require` | No |
-| `LOCATION_TRACKER_URL` | `https://location-tracker-js.onrender.com` (or your tracker URL) | No |
-| `SUPABASE_URL` | `https://yysbfhlzpgymwzmonydn.supabase.co` | No |
+| `PORT` | `8000` | No |
+| `SUPABASE_URL` | `https://<project-ref>.supabase.co` | No |
 | `SUPABASE_KEY` | Your Supabase anon or service role key | **Yes** |
 | `SUPABASE_BUCKET` | `package-images` | No |
+| `LOCATION_TRACKER_URL` | Your Socket.io tracker URL (optional) | No |
 
-Get Supabase values from **Supabase Dashboard → Project Settings → Database** (for DB_*) and **API** (for SUPABASE_URL, SUPABASE_KEY).
+Get values from **Supabase Dashboard → Project Settings → Database** (DB_*) and **API** (SUPABASE_URL, SUPABASE_KEY).
 
 ---
 
@@ -58,13 +59,3 @@ Get Supabase values from **Supabase Dashboard → Project Settings → Database*
 - **Office admin**: `https://<your-app-name>.onrender.com/office`
 
 Free tier may spin down after inactivity; the first request after a while can be slow.
-
----
-
-## If Render asks for a card later
-
-Some regions or plans may require a card. If so, you can try:
-
-- **Koyeb** – free tier, often no card: [koyeb.com](https://www.koyeb.com)
-- **Railway** – free trial credit, then card: [railway.app](https://railway.app)
-- Keep developing locally and use **ngrok** or similar to expose your local backend for testing with the apps.
